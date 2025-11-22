@@ -1,6 +1,6 @@
-LIP Project Automated Deployment Guide
+# LIP Project Automated Deployment Guide
 
-Prerequisites:
+## Prerequisites:
 - Conda must be installed on your system
 - Project files must be in the following structure:
   project/
@@ -14,29 +14,32 @@ Prerequisites:
   ├── prot_t5_xl_uniref50/
   └── Deployment.sh
 
-Dataset Setup:
+## Dataset Setup:
 - Use the provided TR1000.fasta and TE197.fasta files in the dataset folder
 - OR place your own FASTA format datasets with these exact names in the dataset folder
-
-Quick Start:
+## Download ProtTrans Model Files​
+Download the prot_t5_xl_uniref50 model files from:https://github.com/agemagician/ProtTrans
+Place downloaded files in the prot_t5_xl_uniref50 directory
+Especially ensure that the pytorch_model.bin file is downloaded and placed into this folder
+## Quick Start:
 1. Open terminal in the project directory
 2. Make the script executable: chmod +x Deployment.sh
 3. Run the script: ./Deployment.sh
 
-The script will automatically:
+## The script will automatically:
 - Create Conda environment (LIP)
 - Install all dependencies
 - Generate protein embeddings
 - Train the model
 - Generate predictions
 
-Output Files:
+## Output Files:
 - embedding/train_embeddings.pkl
 - embedding/test_embeddings.pkl
 - best_model/best_model.pth
 - prediction/test_predictions.fasta
 
-Troubleshooting:
+## Troubleshooting:
 - Ensure all prerequisite files exist
 - Verify dataset files are in correct FASTA format
 - Check sufficient disk space is available
