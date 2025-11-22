@@ -1,0 +1,45 @@
+LIP Project Automated Deployment Guide
+
+Prerequisites:
+- Conda must be installed on your system
+- Project files must be in the following structure:
+  project/
+  ├── dataset/
+  │   ├── TR1000.fasta
+  │   └── TE197.fasta
+  ├── requirements.txt
+  ├── Embedding_Generation.py
+  ├── Model_Training.py
+  ├── Prediction_Result_Generation.py
+  ├── prot_t5_xl_uniref50/
+  └── Deployment.sh
+
+Dataset Setup:
+- Use the provided TR1000.fasta and TE197.fasta files in the dataset folder
+- OR place your own FASTA format datasets with these exact names in the dataset folder
+
+Quick Start:
+1. Open terminal in the project directory
+2. Make the script executable: chmod +x Deployment.sh
+3. Run the script: ./Deployment.sh
+
+The script will automatically:
+- Create Conda environment (LIP)
+- Install all dependencies
+- Generate protein embeddings
+- Train the model
+- Generate predictions
+
+Output Files:
+- embedding/train_embeddings.pkl
+- embedding/test_embeddings.pkl
+- best_model/best_model.pth
+- prediction/test_predictions.fasta
+
+Troubleshooting:
+- Ensure all prerequisite files exist
+- Verify dataset files are in correct FASTA format
+- Check sufficient disk space is available
+- Confirm Conda is properly installed
+
+Note: Complete execution may take several hours depending on system performance.
